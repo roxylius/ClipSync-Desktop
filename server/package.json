@@ -4,9 +4,9 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest --forceExit --detectOpenHandles",
     "start": "nodemon server.js",
-    "db":"mongod"
+    "db": "mongod"
   },
   "author": "roxylius",
   "license": "ISC",
@@ -30,6 +30,10 @@
     "socket.io": "^4.6.2"
   },
   "engines": {
-  "node": ">=14.20.1"
-}
+    "node": ">=14.20.1"
+  },
+  "devDependencies": {
+    "jest": "^30.3.0",
+    "supertest": "^7.2.2"
+  }
 }
