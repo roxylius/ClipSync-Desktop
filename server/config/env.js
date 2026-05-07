@@ -1,3 +1,4 @@
+// Fail fast — server can't function without these
 const REQUIRED = [
   'MONGODB_ATLAS',
   'MONGODB_SESSION',
@@ -21,6 +22,7 @@ const env = {
   CLIENT_URL: process.env.CLIENT_URL,
   CALLBACK_URL_ORIGIN: process.env.CALLBACK_URL_ORIGIN,
   PORT: parseInt(process.env.PORT, 10) || 3000,
+  // OAuth keys default to empty — passport skips strategy registration when blank
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
   GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID || '',

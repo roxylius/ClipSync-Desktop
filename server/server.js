@@ -14,8 +14,10 @@ const start = async () => {
     console.log('Server listening on port:', env.PORT);
   });
 
+  // pass sessionMiddleware so sockets authenticate with the same session as HTTP
   createSocketService(server, sessionMiddleware);
 
+  //graceful shutdown on SIGTERM/SIGINT — lets in-flight requests finish
   const shutdown = () => {
     console.log('Shutting down...');
     server.close(() => {

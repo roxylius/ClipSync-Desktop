@@ -2,6 +2,7 @@ import io from 'socket.io-client';
 
 const SERVER_URL = process.env.REACT_APP_SERVER_URL;
 
+// Lazy init — socket created on first connect(), not on import
 let socket = null;
 
 const socketClient = {
@@ -10,7 +11,9 @@ const socketClient = {
       return socket;
     }
     socket = io(SERVER_URL, {
+      // withCredentials needed to send session cookie for socket auth
       withCredentials: true,
+      // Prefer websocket but fall back to polling for restrictive networks
       transports: ['websocket', 'polling'],
       reconnection: true,
       reconnectionAttempts: 10,
@@ -22,6 +25,7 @@ const socketClient = {
   disconnect() {
     if (socket) {
       socket.disconnect();
+      // Null out so next connect() creates a fresh instance instead of reusing stale socket
       socket = null;
     }
   },

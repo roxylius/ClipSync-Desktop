@@ -30,6 +30,7 @@ const Signup = ({ isLoginRoute = false }) => {
       const result = await apiFn(formData);
 
       if (result.status === 200) {
+        // refreshSession re-fetches user data from server to populate AuthContext after login/signup
         await refreshSession();
         navigate('/clipboard');
       } else {

@@ -2,10 +2,12 @@ import React, { createContext, useContext, useState, useCallback } from 'react';
 import { authApi } from '../api/authApi';
 import clipSyncBridge from '../electron/clipSyncBridge';
 
+//single source of truth for auth state — replaces the old localStorage + electron-store + server session mix
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  //starts as true so components show loading state while session is being validated
   const [loading, setLoading] = useState(true);
 
   const refreshSession = useCallback(async () => {
@@ -15,6 +17,7 @@ export const AuthProvider = ({ children }) => {
       if (status === 200 && data) {
         const userData = { id: data._id, name: data.name, email: data.email };
         setUser(userData);
+        // Sync user info to Electron main process so it persists across app restarts via electron-store
         clipSyncBridge.sendUserData({ name: userData.name, id: userData.id });
         return userData;
       }
@@ -31,6 +34,7 @@ export const AuthProvider = ({ children }) => {
   const logout = useCallback(async () => {
     await authApi.logout();
     setUser(null);
+    // Clear persisted user from electron-store so next launch shows login screen
     clipSyncBridge.removeUser();
   }, []);
 

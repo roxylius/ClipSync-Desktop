@@ -1,8 +1,10 @@
+// Fallback for browser dev mode where window.clipSync doesn't exist (only injected by Electron preload)
 const isElectron = () =>
   typeof window !== 'undefined' && window.clipSync !== undefined;
 
 const clipSyncBridge = {
   onClipboardText(callback) {
+    // Return noop unsubscribe in browser so callers don't need to check environment
     if (!isElectron()) return () => {};
     return window.clipSync.onClipboardText(callback);
   },

@@ -7,6 +7,12 @@ const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
+/**
+ * creates the Express app with all middleware, routes, and session wiring
+ * @param {Object} opts
+ * @param {Object} opts.env - validated env config from config/env.js
+ * @returns {{ app: import('express').Express, sessionMiddleware: Function }}
+ */
 const createApp = ({ env }) => {
   const app = express();
 
@@ -15,7 +21,7 @@ const createApp = ({ env }) => {
     'http://localhost:4444',
     'http://localhost:7501',
     env.CLIENT_URL,
-  ].filter(Boolean);
+  ].filter(Boolean); // Drop falsy entries when CLIENT_URL is unset
 
   app.use(
     cors({
@@ -27,7 +33,7 @@ const createApp = ({ env }) => {
   app.use(express.urlencoded({ extended: true }));
   app.use(express.json());
 
-  app.set('trust proxy', 1);
+  app.set('trust proxy', 1); // Required behind reverse proxy for secure cookies to work
 
   const sessionMiddleware = createSessionMiddleware({
     mongoUri: env.MONGODB_ATLAS,
@@ -57,6 +63,7 @@ const createApp = ({ env }) => {
 
   app.use(errorHandler);
 
+  // sessionMiddleware is returned so socketService can share the same session store
   return { app, sessionMiddleware };
 };
 

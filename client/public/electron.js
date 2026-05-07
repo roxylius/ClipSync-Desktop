@@ -12,6 +12,7 @@ const store = new Store();
 let win = null;
 let tray = null;
 
+// Production build is served via local express — Electron can't load file:// with React Router hash mode
 const createStaticServer = () => {
   const expressApp = express();
   const PORT = 7501;
@@ -37,11 +38,13 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
       contextIsolation: true,
+      // sandbox: false required for preload.js to use require() with contextBridge
       sandbox: false,
       devTools: isDev,
     },
   });
 
+  // Avoid starting duplicate static servers if app restarts or port is already bound
   tcpPortUsed
     .check(7501, '127.0.0.1')
     .then((inUse) => {
@@ -60,6 +63,7 @@ function createWindow() {
   });
 
   // Clipboard sync — IPC handlers
+  // Track last remote text to suppress echo — without this, writing to clipboard triggers change event back to sender
   let remoteText = null;
 
   ipcMain.on('remote_copied_text', (_evt, data) => {
@@ -81,6 +85,7 @@ function createWindow() {
 
   clipboardListener.on('change', () => {
     const text = clipboard.readText();
+    // Only forward local copies — skip if this change was caused by a remote paste we just wrote
     if (remoteText !== text) {
       win.webContents.send(COPIED_TEXT_CHANNEL, text);
     }
@@ -111,12 +116,14 @@ function createWindow() {
     console.error('Tray creation error:', error);
   }
 
+  // Hide instead of quit so clipboard sync keeps running in background via tray
   win.on('close', (event) => {
     event.preventDefault();
     win.hide();
   });
 }
 
+// Prevent multiple instances — second launch focuses the existing window instead
 const singleInstanceLock = app.requestSingleInstanceLock();
 
 if (!singleInstanceLock) {

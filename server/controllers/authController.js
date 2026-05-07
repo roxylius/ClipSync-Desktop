@@ -12,10 +12,12 @@ const signup = async (req, res, next) => {
 
     const newUser = new User({ email, name, provider: 'local' });
 
+    // register() is from passport-local-mongoose — hashes password internally
     User.register(newUser, password, (err, user) => {
       if (err) {
         return res.status(401).json(err);
       }
+      // Auto-login after signup so the user doesn't have to authenticate twice
       passport.authenticate('local')(req, res, () => {
         res.status(200).json({ message: 'User Authenticated!' });
       });
@@ -53,6 +55,7 @@ const logout = (req, res) => {
     if (err) {
       return res.status(500).json({ message: 'Unable to Logout' });
     }
+    // Destroy session after logout to clear server-side state and prevent reuse
     req.session.destroy((destroyErr) => {
       if (destroyErr) console.error('Session destroy error:', destroyErr);
       res.status(200).json({ message: 'User Logged Out' });
@@ -60,6 +63,7 @@ const logout = (req, res) => {
   });
 };
 
+// OAuth callbacks redirect to the client app — session cookie is already set by passport
 const googleCallback = (req, res) => {
   res.redirect(process.env.CLIENT_URL || '/');
 };
