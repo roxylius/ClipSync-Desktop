@@ -25,7 +25,7 @@ const useServerStatus = () => {
 
   const checkServer = useCallback(async () => {
     try {
-      const response = await fetch(SERVER_URL, { mode: 'no-cors' });
+      await fetch(SERVER_URL, { mode: 'no-cors' });
       setServerOnline(true);
     } catch {
       setServerOnline(false);

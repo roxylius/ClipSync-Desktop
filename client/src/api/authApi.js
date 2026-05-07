@@ -1,6 +1,6 @@
-const { httpClient } = require('./httpClient');
+import { httpClient } from './httpClient';
 
-const authApi = {
+export const authApi = {
   async signup({ name, email, password }) {
     return httpClient('/api/signup', {
       method: 'POST',
@@ -24,4 +24,3 @@ const authApi = {
   },
 };
 
-module.exports = { authApi };

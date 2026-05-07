@@ -29,7 +29,7 @@
     "eject": "react-scripts eject",
     "dev": "concurrently -k \"cross-env BROWSER=none PORT=3001 npm start\" \"wait-on http://127.0.0.1:3001/ --timeout 45000 && npm run electron\"",
     "electron": "electronmon .",
-    "electron-prepack": "mkdir build/src ; cp src/shared build/src -r",
+    "electron-prepack": "mkdir -p build/src && cp -r src/shared build/src/",
     "electron-pack": "electron-builder -c.extraMetadata.main=build/electron.js",
     "builder": "electron-packager . clipSync --platform=win32 --arch=x64 --out=dist"
   },

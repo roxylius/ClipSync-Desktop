@@ -1,6 +1,6 @@
 const SERVER_URL = process.env.REACT_APP_SERVER_URL;
 
-const httpClient = async (path, options = {}) => {
+export const httpClient = async (path, options = {}) => {
   const url = `${SERVER_URL}${path}`;
   const response = await fetch(url, {
     credentials: 'include',
@@ -16,4 +16,4 @@ const httpClient = async (path, options = {}) => {
   return { status: response.status, data, ok: response.ok };
 };
 
-module.exports = { httpClient, SERVER_URL };
+export { SERVER_URL };
