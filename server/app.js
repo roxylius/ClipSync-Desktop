@@ -1,91 +1,63 @@
-require('dotenv').config();
-
 const express = require('express');
 const cors = require('cors');
-const bodyParser = require('body-parser');
-const session = require('express-session');
 const passport = require('passport');
-const MongoDBStore = require('connect-mongodb-session')(session);
+const { configurePassport } = require('./config/passport');
+const { createSessionMiddleware } = require('./config/session');
+const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
+const errorHandler = require('./middleware/errorHandler');
 
-//express routers to handle routes
-const loginRouter = require('./views/login');
-const signupRouter = require('./views/signup');
-const getUserRouter = require('./views/getUser');
-const googleRouter = require('./views/google');
-const githubRouter = require('./views/github');
-const logoutRouter = require('./views/logout');
+const createApp = ({ env }) => {
+  const app = express();
 
+  const allowedOrigins = [
+    'http://localhost:3001',
+    'http://localhost:4444',
+    'http://localhost:7501',
+    env.CLIENT_URL,
+  ].filter(Boolean);
 
-const app = express();
+  app.use(
+    cors({
+      origin: allowedOrigins,
+      credentials: true,
+      methods: ['GET', 'POST', 'DELETE'],
+    })
+  );
+  app.use(express.urlencoded({ extended: true }));
+  app.use(express.json());
 
-//set up middleware
-app.use(cors({ origin: ['http://localhost:3001', 'http://localhost:4444', 'exp://192.168.239.205:19000', 'http://localhost:7501'], credentials: true, methods: ['GET', 'POST', 'DELETE'] })); //to enable cross origin resourse sharing ie make post,get,etc request form different url
-app.use(bodyParser.urlencoded({ extended: true })); //to read the post request from html form
-app.use(express.json()); //to interpret json
-var store = new MongoDBStore( //setup to store the session in DB
-    {
-        uri: process.env.MONGODB_ATLAS,
-        collection: process.env.MONGODB_SESSION
-    }
-);
+  app.set('trust proxy', 1);
 
-//event listner to catch the error 
-store.on('error', function (error) {
-    // Also get an error here
-    console.log("There is err storing session: ", error);
-});
+  const sessionMiddleware = createSessionMiddleware({
+    mongoUri: env.MONGODB_ATLAS,
+    collectionName: env.MONGODB_SESSION,
+    secret: env.SESSION_SECRET,
+  });
+  app.use(sessionMiddleware);
 
-app.set('trust proxy', 1); //allows express.js behind a reverse proxy to trust proxy server  
-app.use(session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        sameSite: 'none', //to allow cross-site cookies
-        secure: true, // secures the cookie
-        maxAge: 1000 * 60 * 60 * 24 * 180 //180 days
-    },
-    store: store
-}));
+  configurePassport({ env });
+  app.use(passport.initialize());
+  app.use(passport.session());
 
-app.use(passport.initialize());
-app.use(passport.session());
+  app.get('/', (req, res) => {
+    res.send('server is up and running!');
+  });
 
-const User = require('./schema/user');
+  app.use('/api/auth', authRoutes);
+  app.use('/api/user', userRoutes);
 
-// used to serialize the user for the session
-passport.serializeUser(function (user, done) {
-    done(null, user.id);
-});
+  // Backwards-compatible route aliases so existing clients still work
+  // (signup.jsx posts to /api/login and /api/signup, not /api/auth/*)
+  app.post('/api/login', require('./controllers/authController').login);
+  app.get('/api/login/fail', require('./controllers/authController').loginFail);
+  app.get('/api/login/success', require('./controllers/authController').loginSuccess);
+  app.post('/api/signup', require('./controllers/authController').signup);
+  app.delete('/api/logout', require('./controllers/authController').logout);
 
-// used to deserialize the user
-passport.deserializeUser(async function (id, done) {
-    try {
-        const user = await User.findById(id).exec();
-        done(null, user);
-    } catch (error) {
-        done(error, null);
-    }
-});
+  app.use(errorHandler);
 
+  return { app, sessionMiddleware };
+};
 
-// Routes
-app.use('/api/login', loginRouter);
-app.use('/api/signup', signupRouter);
-app.use('/api/user', getUserRouter);
-app.use('/api/auth/google', googleRouter);
-app.use('/api/auth/github', githubRouter);
-app.use('/api/logout', logoutRouter);
-
-//testing only 
-app.get('/', (req, res) => {
-    res.send("server is up and running!");
-})
-
-// Error handling middleware
-app.use((err, req, res, next) => {
-    console.error(err.stack);
-    res.status(500).send('Internal Server Error');
-});
-
-module.exports = app;
+module.exports = { createApp };
