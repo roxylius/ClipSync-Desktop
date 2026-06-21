@@ -1,12 +1,13 @@
 const mongoose = require('mongoose');
+const { logger: defaultLogger } = require('./logger');
 
 /** @param {string} uri - MongoDB connection string */
-const connectDatabase = async (uri) => {
+const connectDatabase = async (uri, { logger = defaultLogger } = {}) => {
   try {
     await mongoose.connect(uri);
-    console.log('Successfully connected to database');
+    logger.info('database_connected');
   } catch (err) {
-    console.error('Database connection error:', err.message);
+    logger.error('database_connection_failed', { error: err });
     process.exit(1); // Hard exit — nothing works without the DB
   }
 };
