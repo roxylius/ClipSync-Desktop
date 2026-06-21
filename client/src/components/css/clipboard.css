@@ -1,88 +1,343 @@
-@font-face {
-    font-family: 'HelveticaNeue Light';
-    src: url(../assets/fonts/HelveticaNeue\ Light.ttf);
+@import "./design-system.css";
+
+.cs-dashboard-page {
+  background:
+    radial-gradient(circle at 88% 8%, var(--cs-dashboard-glow), transparent 24rem),
+    radial-gradient(circle at 0% 100%, rgba(255, 189, 69, 0.1), transparent 22rem),
+    linear-gradient(180deg, var(--cs-color-paper), var(--cs-color-paper-tint));
+  min-height: 100dvh;
+  padding: var(--cs-space-md);
 }
 
-.background {
-    background-color: #282828;
-    height: 100%;
+.cs-dashboard-main {
+  display: grid;
+  gap: var(--cs-space-md);
+  margin: 0 auto;
+  max-width: 74rem;
+  padding: var(--cs-space-md) 0 var(--cs-space-xl);
+  width: 100%;
 }
 
-.server-status {
-    color: #bdbdbd;
-    right: 0;
-    position: absolute;
-    padding-right: 8px;
-    display: flex;
-    flex-direction: row;
-
+.cs-dashboard-hero,
+.cs-status-card,
+.cs-panel,
+.cs-empty-panel {
+  background: var(--cs-panel-glass);
+  border: 1px solid var(--cs-line-glass);
+  border-radius: var(--cs-radius-lg);
+  box-shadow: var(--cs-shadow-tight);
 }
 
-.server-button {
-    height: 25px;
-    width: 80px;
-    font-size: 10px;
-    margin-left: 5px;
-    align-self: center;
-    background-color: aquamarine;
-    font-weight: 600;
+.cs-dashboard-hero {
+  align-items: center;
+  display: grid;
+  gap: var(--cs-space-md);
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(1.1rem, 2.4vw, 1.55rem);
 }
 
-
-.clipboard-container {
-    /* background-color: aqua; */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    height: 100%;
-    background-color: #282828;
-    color: whitesmoke;
+.cs-dashboard-hero h1 {
+  color: var(--cs-color-ink);
+  font-family: var(--cs-font-display);
+  font-size: clamp(2rem, 3.8vw, 3.7rem);
+  line-height: 0.98;
+  margin: 0;
+  max-width: 17ch;
 }
 
-.clipboard-container h1 {
-    font-family: 'HelveticaNeue Light';
+.cs-dashboard-hero p:not(.cs-label) {
+  color: var(--cs-color-muted);
+  font-size: clamp(0.92rem, 1.4vw, 1rem);
+  line-height: 1.45;
+  margin: var(--cs-space-sm) 0 0;
+  max-width: 34rem;
+}
+
+.cs-service-action {
+  background: var(--cs-color-cyan);
+  box-shadow: 0 10px 24px rgba(32, 239, 226, 0.16);
+  color: #061012;
+  font-family: var(--cs-font-display);
+  min-width: 9rem;
+  width: fit-content;
+}
+
+.cs-service-action:hover {
+  background: var(--cs-color-mint);
+}
+
+.cs-status-grid {
+  display: grid;
+  gap: var(--cs-space-md);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cs-status-card {
+  align-items: center;
+  display: grid;
+  gap: var(--cs-space-sm);
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 5rem;
+  padding: var(--cs-space-sm) var(--cs-space-md);
+}
+
+.cs-status-card p {
+  color: var(--cs-color-muted);
+  margin: 0 0 var(--cs-space-2xs);
+}
+
+.cs-status-card strong {
+  color: var(--cs-color-ink);
+  display: block;
+  font-family: var(--cs-font-display);
+  overflow-wrap: anywhere;
+}
+
+.cs-sync-error {
+  color: var(--cs-color-muted);
+  display: block;
+  line-height: 1.35;
+  margin-top: var(--cs-space-2xs);
+  overflow-wrap: anywhere;
+}
+
+.cs-server-status-card {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.cs-check-status-button,
+.cs-inline-button {
+  align-items: center;
+  background: var(--cs-color-cyan);
+  border-color: rgba(32, 239, 226, 0.44);
+  box-shadow: 0 8px 22px rgba(32, 239, 226, 0.12);
+  color: #061012;
+  display: inline-flex;
+  font-family: var(--cs-font-display);
+  gap: var(--cs-space-xs);
+  justify-content: center;
+}
+
+.cs-check-status-button {
+  border-radius: var(--cs-radius-sm);
+  font-size: 0.62rem;
+  font-weight: 700;
+  height: 1.65rem;
+  letter-spacing: 0;
+  padding: 0 0.55rem;
+  white-space: nowrap;
+  width: 5.75rem;
+}
+
+.cs-inline-button {
+  min-height: 2.15rem;
+  padding: 0 var(--cs-space-sm);
+}
+
+.cs-check-status-button:disabled {
+  cursor: wait;
+  opacity: 0.82;
+  transform: none;
+}
+
+.cs-check-status-button:hover,
+.cs-inline-button:hover {
+  background: var(--cs-color-mint);
+}
+
+.cs-check-status-spinner {
+  animation: cs-status-spin 680ms linear infinite;
+  border: 1.5px solid rgba(6, 16, 18, 0.26);
+  border-top-color: #061012;
+  border-radius: 999px;
+  display: none;
+  height: 0.62rem;
+  width: 0.62rem;
+}
+
+.cs-check-status-button.is-loading .cs-check-status-spinner {
+  display: inline-block;
+}
+
+@keyframes cs-status-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cs-dashboard-grid {
+  display: grid;
+  gap: var(--cs-space-md);
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+}
+
+.cs-panel {
+  min-height: 20rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+}
+
+.cs-panel header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--cs-space-md);
+  justify-content: space-between;
+  margin-bottom: var(--cs-space-lg);
+}
+
+.cs-panel header h2 {
+  color: var(--cs-color-ink);
+  font-family: var(--cs-font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.cs-panel header > strong {
+  background: var(--cs-accent-pill-bg);
+  border: 1px solid var(--cs-accent-pill-border);
+  border-radius: 999px;
+  color: var(--cs-color-cobalt-deep);
+  font-size: 0.9rem;
+  padding: var(--cs-space-xs) var(--cs-space-sm);
+  white-space: nowrap;
 }
 
 .connected-devices {
-    display: flex;
-    flex-direction: column;
-    float: left;
-    /* width: 1000px; */
-    overflow-y: auto;
-    height: 200px;
+  display: grid;
+  gap: var(--cs-space-sm);
+  max-height: 23rem;
+  overflow-y: auto;
+  padding-right: var(--cs-space-xs);
 }
 
-
 .connected-devices::-webkit-scrollbar {
-    width: 16px;
+  width: 0.65rem;
 }
 
 .connected-devices::-webkit-scrollbar-track {
-    background-color: #e4e4e4;
-    border-radius: 100px;
-
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
 }
 
 .connected-devices::-webkit-scrollbar-thumb {
-    background-color: grey;
-    border-radius: 100px;
-
+  background: var(--cs-color-soft);
+  border-radius: 999px;
 }
 
-/* div container containing connected devices */
 .device {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding-right: 40px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--cs-color-line);
+  border-radius: var(--cs-radius-md);
+  display: grid;
+  gap: var(--cs-space-md);
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 4.5rem;
+  padding: var(--cs-space-sm) var(--cs-space-md);
 }
 
 .device img {
-    width: 2.5rem;
+  height: 2.4rem;
+  object-fit: contain;
+  width: 2.4rem;
 }
 
 .device p {
-    font-size: 1rem;
-    padding-left: 1rem;
+  color: var(--cs-color-ink);
+  font-family: var(--cs-font-display);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.device span {
+  color: var(--cs-color-muted);
+  display: block;
+  margin-top: var(--cs-space-2xs);
+}
+
+.cs-empty-panel {
+  display: grid;
+  gap: var(--cs-space-xs);
+  justify-items: start;
+  padding: var(--cs-space-lg);
+}
+
+.cs-empty-panel h1,
+.cs-empty-panel h3 {
+  color: var(--cs-color-ink);
+  font-family: var(--cs-font-display);
+  margin: 0;
+}
+
+.cs-empty-panel p:not(.cs-label) {
+  color: var(--cs-color-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cs-runtime-list {
+  display: grid;
+  gap: var(--cs-space-sm);
+}
+
+.cs-runtime-list > div {
+  border-bottom: 1px solid var(--cs-color-line);
+  display: grid;
+  gap: var(--cs-space-xs);
+  padding: 0 0 var(--cs-space-md);
+}
+
+.cs-runtime-list > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cs-runtime-list span {
+  color: var(--cs-color-muted);
+}
+
+.cs-runtime-list strong {
+  color: var(--cs-color-ink);
+  font-family: var(--cs-font-display);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 58rem) {
+  .cs-dashboard-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 54rem) {
+  .cs-status-grid,
+  .cs-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .cs-dashboard-page {
+    padding: var(--cs-space-sm);
+  }
+
+  .cs-dashboard-main {
+    padding-top: var(--cs-space-md);
+  }
+
+  .cs-panel header {
+    flex-direction: column;
+  }
+
+  .cs-service-action {
+    width: 100%;
+  }
+
+  .cs-server-status-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .cs-check-status-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
 }

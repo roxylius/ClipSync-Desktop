@@ -1,0 +1,171 @@
+@font-face {
+  font-family: "ClipSync Display";
+  src: url("../assets/fonts/HelveticaNeue Medium.ttf");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "ClipSync Text";
+  src: url("../assets/fonts/HelveticaNeue.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "ClipSync Text";
+  src: url("../assets/fonts/HelveticaNeue Light.ttf");
+  font-weight: 300;
+}
+
+:root {
+  --cs-color-ink: #f6f8fb;
+  --cs-color-muted: #9aa4b5;
+  --cs-color-soft: #6f7a8e;
+  --cs-color-paper: #090b0f;
+  --cs-color-paper-tint: #10131a;
+  --cs-color-paper-cool: #151d28;
+  --cs-color-paper-raised: #171b22;
+  --cs-color-line: #2a3341;
+  --cs-color-panel: #f6f8fb;
+  --cs-color-panel-soft: #dce5ef;
+  --cs-color-cobalt: #7aa2ff;
+  --cs-color-cobalt-deep: #9eb9ff;
+  --cs-color-cyan: #20efe2;
+  --cs-color-mint: #39e9a6;
+  --cs-color-amber: #ffbd45;
+  --cs-color-red: #ff5b66;
+  --cs-auth-glow: rgba(32, 239, 226, 0.18);
+  --cs-dashboard-glow: rgba(32, 239, 226, 0.2);
+  --cs-story-start: rgba(31, 94, 255, 0.72);
+  --cs-story-end: rgba(18, 61, 156, 0.9);
+  --cs-story-glass: rgba(247, 248, 251, 0.12);
+  --cs-story-border: rgba(247, 248, 251, 0.2);
+  --cs-story-copy: rgba(247, 248, 251, 0.78);
+  --cs-story-copy-muted: rgba(247, 248, 251, 0.72);
+  --cs-story-rail: rgba(21, 24, 33, 0.36);
+  --cs-story-rail-border: rgba(247, 248, 251, 0.16);
+  --cs-story-shell: rgba(247, 248, 251, 0.16);
+  --cs-story-shell-strong: rgba(247, 248, 251, 0.26);
+  --cs-story-core: rgba(255, 255, 255, 0.92);
+  --cs-story-line: rgba(247, 248, 251, 0.34);
+  --cs-story-deep: rgba(18, 61, 156, 0.38);
+  --cs-raised-glass: rgba(16, 19, 26, 0.86);
+  --cs-panel-glass: rgba(17, 21, 28, 0.88);
+  --cs-line-glass: rgba(96, 112, 135, 0.32);
+  --cs-line-glass-soft: rgba(96, 112, 135, 0.22);
+  --cs-cobalt-shadow: rgba(122, 162, 255, 0.24);
+  --cs-mint-glow: rgba(57, 233, 166, 0.18);
+  --cs-red-glow: rgba(255, 91, 102, 0.18);
+  --cs-amber-glow: rgba(255, 189, 69, 0.2);
+  --cs-accent-pill-bg: rgba(32, 239, 226, 0.12);
+  --cs-accent-pill-border: rgba(32, 239, 226, 0.34);
+  --cs-offline-border: rgba(255, 91, 102, 0.26);
+  --cs-shadow-soft: 0 22px 70px rgba(0, 0, 0, 0.34);
+  --cs-shadow-tight: 0 14px 34px rgba(0, 0, 0, 0.28);
+  --cs-radius-sm: 8px;
+  --cs-radius-md: 14px;
+  --cs-radius-lg: 22px;
+  --cs-space-2xs: 0.35rem;
+  --cs-space-xs: 0.5rem;
+  --cs-space-sm: 0.75rem;
+  --cs-space-md: 1rem;
+  --cs-space-lg: 1.5rem;
+  --cs-space-xl: 2rem;
+  --cs-space-2xl: 3rem;
+  --cs-font-display: "ClipSync Display", Arial, sans-serif;
+  --cs-font-body: "ClipSync Text", Arial, sans-serif;
+}
+
+.cs-auth-page,
+.cs-dashboard-page,
+.cs-auth-page *,
+.cs-dashboard-page *,
+.navbar,
+.navbar *,
+.offline,
+.offline * {
+  box-sizing: border-box;
+}
+
+.cs-auth-page,
+.cs-dashboard-page,
+.navbar,
+.offline {
+  color: var(--cs-color-ink);
+  font-family: var(--cs-font-body);
+  letter-spacing: 0;
+}
+
+.cs-auth-page button,
+.cs-dashboard-page button,
+.navbar button,
+.offline button {
+  font: inherit;
+}
+
+.cs-label {
+  color: var(--cs-color-cobalt);
+  font-family: var(--cs-font-display);
+  font-size: 0.73rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--cs-space-xs);
+  text-transform: uppercase;
+}
+
+.btns,
+.cs-inline-button,
+.cs-profile-trigger,
+.cs-logout-link,
+.offline button {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--cs-radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 var(--cs-space-md);
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.btns:focus-visible,
+.cs-inline-button:focus-visible,
+.cs-profile-trigger:focus-visible,
+.cs-logout-link:focus-visible,
+.offline button:focus-visible,
+.cs-auth-form input:focus-visible {
+  outline: 3px solid var(--cs-color-cyan);
+  outline-offset: 3px;
+}
+
+.btns:hover,
+.cs-inline-button:hover,
+.cs-profile-trigger:hover,
+.cs-logout-link:hover,
+.offline button:hover {
+  transform: translateY(-1px);
+}
+
+.cs-dot {
+  background: var(--cs-color-soft);
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+  height: 0.72rem;
+  width: 0.72rem;
+}
+
+.cs-dot--online {
+  background: var(--cs-color-mint);
+  box-shadow: 0 0 0 0.25rem var(--cs-mint-glow);
+}
+
+.cs-dot--offline {
+  background: var(--cs-color-red);
+  box-shadow: 0 0 0 0.25rem var(--cs-red-glow);
+}
+
+.cs-dot--unknown {
+  background: var(--cs-color-amber);
+  box-shadow: 0 0 0 0.25rem var(--cs-amber-glow);
+}

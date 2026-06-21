@@ -7,6 +7,7 @@ const STATUS_TIMEOUT = 2 * 60 * 1000;
 const useServerStatus = () => {
   const [serverOnline, setServerOnline] = useState(null);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [isCheckingServer, setIsCheckingServer] = useState(false);
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -25,14 +26,19 @@ const useServerStatus = () => {
   }, []);
 
   const checkServer = useCallback(async () => {
+    if (isCheckingServer) return;
+
+    setIsCheckingServer(true);
+
     try {
-      // no-cors: we only care if the server is reachable, not about the response body
-      await fetch(SERVER_URL, { mode: 'no-cors' });
-      setServerOnline(true);
+      const response = await fetch(SERVER_URL, { cache: 'no-store' });
+      setServerOnline(response.ok);
     } catch {
       setServerOnline(false);
+    } finally {
+      setIsCheckingServer(false);
     }
-  }, []);
+  }, [isCheckingServer]);
 
   // Reset to unknown after timeout so the UI shows "check status" button again
   useEffect(() => {
@@ -45,7 +51,7 @@ const useServerStatus = () => {
     return () => clearTimeout(timer);
   }, [serverOnline]);
 
-  return { serverOnline, isOnline, checkServer };
+  return { serverOnline, isOnline, isCheckingServer, checkServer };
 };
 
 export default useServerStatus;

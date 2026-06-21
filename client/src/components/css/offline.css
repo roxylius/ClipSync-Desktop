@@ -1,13 +1,51 @@
+@import "./design-system.css";
+
 .offline {
-    background-color: red;
-    color: whitesmoke;
-    height: 60px;
-    position: absolute;
-    width: 100vw;
-    bottom: 0px;
-    text-align: center;
+  align-items: center;
+  background: var(--cs-color-paper-raised);
+  border: 1px solid var(--cs-offline-border);
+  border-radius: var(--cs-radius-lg);
+  box-shadow: var(--cs-shadow-soft);
+  display: flex;
+  gap: var(--cs-space-md);
+  justify-content: space-between;
+  margin: var(--cs-space-lg) auto 0;
+  max-width: 74rem;
+  padding: var(--cs-space-md);
+  width: 100%;
 }
 
-.offline-text {
-    margin: 0;
+.offline > div {
+  align-items: center;
+  display: flex;
+  gap: var(--cs-space-md);
+  min-width: 0;
+}
+
+.offline h2 {
+  color: var(--cs-color-ink);
+  font-family: var(--cs-font-display);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.offline p {
+  color: var(--cs-color-muted);
+  line-height: 1.45;
+  margin: var(--cs-space-2xs) 0 0;
+}
+
+.offline button {
+  background: var(--cs-color-paper);
+  border-color: var(--cs-color-line);
+  color: var(--cs-color-cobalt);
+  flex: 0 0 auto;
+  font-family: var(--cs-font-display);
+}
+
+@media (max-width: 40rem) {
+  .offline {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }

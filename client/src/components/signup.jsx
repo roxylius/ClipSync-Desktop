@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { authApi } from '../api/authApi';
 import { useAuth } from '../context/AuthContext';
 import './css/signup.css';
+import LogoIcon from './assets/img/logo-icon.png';
 
 const Signup = ({ isLoginRoute = false }) => {
   const navigate = useNavigate();
@@ -41,82 +42,133 @@ const Signup = ({ isLoginRoute = false }) => {
     }
   };
 
+  const title = isLogin ? 'Return to sync' : 'Create account';
+  const intro = isLogin
+    ? 'Use the same account on desktop and Android to keep your clipboard connected.'
+    : 'Create the account that lets your clipboard move with you across devices.';
+
   return (
-    <div className="container">
-      <div className="overlay">
-        <div className="img"></div>
-        <div className="form">
-          <div className="form-top">
-            <form onSubmit={handleForm}>
-              <div className="nested-form">
-                {isLogin ? (
-                  <h2>Login into Account</h2>
-                ) : (
-                  <>
-                    <h2>Create an Account</h2>
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                    />
-                  </>
-                )}
+    <div className="cs-auth-page" data-testid="auth-shell">
+      <div className="cs-auth-shell">
+        <section className="cs-auth-story" aria-label="ClipSync account context">
+          <a className="cs-auth-brand" href="/#/">
+            <img src={LogoIcon} alt="" />
+            <span>ClipSync</span>
+          </a>
 
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Email Address"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                />
-                <input
-                  type="password"
-                  name="password"
-                  placeholder="Password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  required
-                />
-                <button className="btns" type="submit">
-                  {isLogin ? 'Login' : 'Sign Up'}
-                </button>
-
-                {isLogin ? (
-                  <p className="login-text">
-                    Don't have an account?{' '}
-                    <a
-                      href="/#/"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setIsLogin(false);
-                      }}
-                    >
-                      Signup
-                    </a>
-                  </p>
-                ) : (
-                  <p className="login-text">
-                    Already have an account?{' '}
-                    <a
-                      href="/#/"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setIsLogin(true);
-                      }}
-                    >
-                      Login
-                    </a>
-                  </p>
-                )}
-                {error && <p className="error">{error}</p>}
+          <div className="cs-auth-artifact" aria-label="How ClipSync shares clipboard text">
+            <div className="cs-clipboard-map" aria-hidden="true">
+              <div className="cs-clipboard-node cs-clipboard-node--desktop">
+                <span>Desktop</span>
+                <strong>Copy text here</strong>
               </div>
-            </form>
+              <div className="cs-clipboard-core">
+                <img src={LogoIcon} alt="" />
+                <span>Shared clipboard</span>
+              </div>
+              <div className="cs-clipboard-node cs-clipboard-node--android">
+                <span>Android</span>
+                <strong>Paste it there</strong>
+              </div>
+            </div>
+            <div className="cs-auth-copy">
+              <p className="cs-label">{isLogin ? 'Welcome back' : 'Clipboard sync'}</p>
+              <h1>{isLogin ? 'Keep your devices connected.' : 'Copy here. Paste there.'}</h1>
+              <p>
+                Sign in with the same account on your desktop and Android device.
+                ClipSync keeps them paired so copied text is ready where you need it.
+              </p>
+            </div>
           </div>
-        </div>
+
+          <ol className="cs-auth-flow" aria-label="ClipSync setup flow">
+            <li>
+              <span>01</span>
+              <div>
+                <strong>Use the same account</strong>
+                <p>Sign in on your computer and phone.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <strong>Turn on clipboard sync</strong>
+                <p>Switch it on once from the app.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <strong>Copy and paste anywhere</strong>
+                <p>Copied text appears on your other device.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section className="cs-auth-panel" aria-label={title}>
+          <div className="cs-auth-panel-head">
+            <p className="cs-label">{isLogin ? 'Login' : 'Signup'}</p>
+            <h2>{title}</h2>
+            <p>{intro}</p>
+          </div>
+
+          <form className="cs-auth-form" onSubmit={handleForm}>
+            {!isLogin ? (
+              <label>
+                <span>Name</span>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Pocket Mac"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
+              </label>
+            ) : null}
+
+            <label>
+              <span>Email address</span>
+              <input
+                type="email"
+                name="email"
+                placeholder="you@clipsync.local"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input
+                type="password"
+                name="password"
+                placeholder="Minimum 8 characters"
+                value={formData.password}
+                onChange={handleChange}
+                required
+              />
+            </label>
+
+            {error ? <p className="cs-form-error" role="alert">{error}</p> : null}
+
+            <button className="btns cs-primary-action" type="submit">
+              {isLogin ? 'Login' : 'Create account'}
+            </button>
+          </form>
+
+          <div className="cs-auth-switch">
+            <span>{isLogin ? "Don't have an account?" : 'Already have an account?'}</span>
+            <button
+              type="button"
+              onClick={() => setIsLogin((current) => !current)}
+            >
+              {isLogin ? 'Signup' : 'Login'}
+            </button>
+          </div>
+        </section>
       </div>
     </div>
   );

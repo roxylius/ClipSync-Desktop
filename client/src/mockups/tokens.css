@@ -1,0 +1,105 @@
+/* ClipSync design tokens · Hallmark Cobalt override · display: Space Grotesk · body: Manrope · mono: JetBrains Mono */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --color-paper: oklch(98.4% 0.006 248);
+  --color-paper-2: oklch(96.2% 0.008 248);
+  --color-paper-3: oklch(92.8% 0.011 248);
+  --color-ink: oklch(19% 0.018 256);
+  --color-ink-2: oklch(30% 0.02 256);
+  --color-muted: oklch(45% 0.018 256);
+  --color-rule: oklch(86% 0.011 250);
+  --color-rule-2: oklch(75% 0.02 250);
+  --color-graphite: oklch(22% 0.018 258);
+  --color-graphite-2: oklch(27% 0.018 258);
+  --color-graphite-rule: oklch(48% 0.025 258);
+  --color-graphite-muted: oklch(82% 0.02 256);
+  --color-graphite-small: oklch(83% 0.015 256);
+  --color-accent: oklch(58% 0.2 256);
+  --color-accent-soft: oklch(93% 0.045 256);
+  --color-accent-ink: oklch(98% 0.006 250);
+  --color-nav-surface: oklch(98.4% 0.006 248 / 0.92);
+  --color-floating-surface: oklch(98.4% 0.006 248 / 0.94);
+  --color-backdrop: oklch(19% 0.018 256 / 0.34);
+  --color-success: oklch(55% 0.13 151);
+  --color-success-soft: oklch(94% 0.045 151);
+  --color-warning: oklch(69% 0.13 74);
+  --color-warning-soft: oklch(95% 0.05 74);
+  --color-warning-text: oklch(86% 0.09 58);
+  --color-error: oklch(58% 0.19 28);
+  --color-focus: oklch(52% 0.2 256);
+
+  --font-display: 'Space Grotesk', 'Bricolage Grotesque', ui-sans-serif, sans-serif;
+  --font-body: 'Manrope', 'IBM Plex Sans', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  --text-xs: 0.72rem;
+  --text-sm: 0.84rem;
+  --text-base: 1rem;
+  --text-md: 1.2rem;
+  --text-lg: 1.44rem;
+  --text-xl: 1.728rem;
+  --text-2xl: 2.074rem;
+  --text-3xl: 2.488rem;
+  --text-4xl: 2.986rem;
+  --text-display: clamp(2.7rem, 7vw, 5.25rem);
+  --text-display-s: clamp(2.25rem, 5.5vw, 4rem);
+  --text-footer-statement: clamp(2rem, 8vw, 4rem);
+  --offset-command-panel: clamp(4rem, 12vh, 8rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --rule-hair: 1px;
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+}
+
+@supports not (color: oklch(50% 0.1 250)) {
+  :root {
+    --color-paper: #f8f9fd;
+    --color-paper-2: #eff3fa;
+    --color-paper-3: #e1e8f3;
+    --color-ink: #1a2435;
+    --color-ink-2: #36445a;
+    --color-muted: #64728a;
+    --color-rule: #d4ddea;
+    --color-rule-2: #aab8cc;
+    --color-graphite: #232b39;
+    --color-graphite-2: #2c3545;
+    --color-graphite-rule: #68758a;
+    --color-graphite-muted: #c8d2df;
+    --color-graphite-small: #cbd5e3;
+    --color-accent: #215dff;
+    --color-accent-soft: #e8efff;
+    --color-accent-ink: #f8fbff;
+    --color-nav-surface: rgba(248, 249, 253, 0.92);
+    --color-floating-surface: rgba(248, 249, 253, 0.94);
+    --color-backdrop: rgba(26, 36, 53, 0.34);
+    --color-success: #168a56;
+    --color-success-soft: #e6f6ee;
+    --color-warning: #b37a0a;
+    --color-warning-soft: #fff5d9;
+    --color-warning-text: #f3c86d;
+    --color-error: #c93636;
+    --color-focus: #215dff;
+  }
+}

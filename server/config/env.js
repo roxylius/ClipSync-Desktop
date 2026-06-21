@@ -15,6 +15,11 @@ if (missing.length > 0) {
   );
 }
 
+const parseBoolean = (value, fallback) => {
+  if (value === undefined) return fallback;
+  return value === 'true';
+};
+
 const env = {
   MONGODB_ATLAS: process.env.MONGODB_ATLAS,
   MONGODB_SESSION: process.env.MONGODB_SESSION,
@@ -22,6 +27,11 @@ const env = {
   CLIENT_URL: process.env.CLIENT_URL,
   CALLBACK_URL_ORIGIN: process.env.CALLBACK_URL_ORIGIN,
   PORT: parseInt(process.env.PORT, 10) || 3000,
+  SESSION_COOKIE_NAME: process.env.SESSION_COOKIE_NAME || 'clipsync.sid',
+  SESSION_COOKIE_SECURE: parseBoolean(
+    process.env.SESSION_COOKIE_SECURE,
+    process.env.NODE_ENV === 'production'
+  ),
   // OAuth keys default to empty — passport skips strategy registration when blank
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
