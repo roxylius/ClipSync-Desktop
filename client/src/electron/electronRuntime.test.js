@@ -1,4 +1,6 @@
 const {
+  DEFAULT_STATIC_SERVER_PORT,
+  getStaticServerPort,
   getStaticServerOrigin,
   normalizeRemoteClipboardMessage,
   readClipboardTextSafely,
@@ -7,13 +9,21 @@ const {
 } = require('../../public/electronRuntime');
 
 describe('electron runtime helpers', () => {
+  it('defaults packaged UI static server to the backend allowlisted port', () => {
+    expect(getStaticServerPort()).toBe(DEFAULT_STATIC_SERVER_PORT);
+    expect(getStaticServerPort('')).toBe(DEFAULT_STATIC_SERVER_PORT);
+    expect(getStaticServerPort('not-a-port')).toBe(DEFAULT_STATIC_SERVER_PORT);
+    expect(getStaticServerPort('65000')).toBe(65000);
+    expect(getStaticServerPort('0')).toBe(0);
+  });
+
   it('derives the packaged UI origin from the actual bound server port', () => {
     const server = {
-      address: () => ({ address: '127.0.0.1', port: 53127 }),
+      address: () => ({ address: '127.0.0.1', port: 7501 }),
     };
 
-    expect(getStaticServerOrigin(server, '127.0.0.1')).toBe(
-      'http://127.0.0.1:53127'
+    expect(getStaticServerOrigin(server, 'localhost')).toBe(
+      'http://localhost:7501'
     );
   });
 

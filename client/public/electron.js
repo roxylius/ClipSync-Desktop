@@ -7,6 +7,7 @@ const express = require('express');
 const crypto = require('crypto');
 const os = require('os');
 const {
+  getStaticServerPort,
   getStaticServerOrigin,
   normalizeRemoteClipboardMessage,
   readClipboardTextSafely,
@@ -17,8 +18,8 @@ const {
 const COPIED_TEXT_CHANNEL = 'clipboard:copied-text';
 const DEVICE_INFO_CHANNEL = 'device-info';
 const DEVICE_ID_KEY = 'deviceId';
-const STATIC_SERVER_HOST = '127.0.0.1';
-const STATIC_SERVER_PORT = Number(process.env.CLIPSYNC_STATIC_PORT) || 0;
+const STATIC_SERVER_HOST = 'localhost';
+const STATIC_SERVER_PORT = getStaticServerPort(process.env.CLIPSYNC_STATIC_PORT);
 const MAC_CLIPBOARD_POLL_MS = 500;
 const store = new Store();
 

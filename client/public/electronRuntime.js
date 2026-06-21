@@ -1,6 +1,32 @@
 const normalizeRemoteClipboardMessage = (message) =>
   typeof message === 'string' ? message : null;
 
+const DEFAULT_STATIC_SERVER_PORT = 7501;
+
+const getStaticServerPort = (
+  configuredPort,
+  defaultPort = DEFAULT_STATIC_SERVER_PORT
+) => {
+  if (
+    configuredPort === undefined ||
+    configuredPort === null ||
+    configuredPort === ''
+  ) {
+    return defaultPort;
+  }
+
+  const parsedPort = Number(configuredPort);
+  if (
+    Number.isInteger(parsedPort) &&
+    parsedPort >= 0 &&
+    parsedPort <= 65535
+  ) {
+    return parsedPort;
+  }
+
+  return defaultPort;
+};
+
 const getStaticServerOrigin = (server, host) => {
   const address = server.address();
   const port = typeof address === 'object' ? address.port : null;
@@ -57,6 +83,8 @@ const startClipboardListenerSafely = (
 };
 
 module.exports = {
+  DEFAULT_STATIC_SERVER_PORT,
+  getStaticServerPort,
   getStaticServerOrigin,
   normalizeRemoteClipboardMessage,
   readClipboardTextSafely,
