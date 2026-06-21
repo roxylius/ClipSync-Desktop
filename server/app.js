@@ -3,26 +3,27 @@ const cors = require('cors');
 const passport = require('passport');
 const { configurePassport } = require('./config/passport');
 const { createSessionMiddleware } = require('./config/session');
+const { logger: defaultLogger } = require('./config/logger');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
+const { createSyncRoutes } = require('./routes/syncRoutes');
+const requestContext = require('./middleware/requestContext');
 const errorHandler = require('./middleware/errorHandler');
+const { createAllowedOrigins } = require('./config/origins');
 
 /**
  * creates the Express app with all middleware, routes, and session wiring
  * @param {Object} opts
  * @param {Object} opts.env - validated env config from config/env.js
+ * @param {Object} opts.logger - structured logger instance
  * @returns {{ app: import('express').Express, sessionMiddleware: Function }}
  */
-const createApp = ({ env }) => {
+const createApp = ({ env, logger = defaultLogger }) => {
   const app = express();
 
-  const allowedOrigins = [
-    'http://localhost:3001',
-    'http://localhost:4444',
-    'http://localhost:7501',
-    env.CLIENT_URL,
-  ].filter(Boolean); // Drop falsy entries when CLIENT_URL is unset
+  const allowedOrigins = createAllowedOrigins(env);
 
+  app.use(requestContext({ logger }));
   app.use(
     cors({
       origin: allowedOrigins,
@@ -39,6 +40,9 @@ const createApp = ({ env }) => {
     mongoUri: env.MONGODB_ATLAS,
     collectionName: env.MONGODB_SESSION,
     secret: env.SESSION_SECRET,
+    cookieName: env.SESSION_COOKIE_NAME,
+    cookieSecure: env.SESSION_COOKIE_SECURE,
+    logger,
   });
   app.use(sessionMiddleware);
 
@@ -52,6 +56,7 @@ const createApp = ({ env }) => {
 
   app.use('/api/auth', authRoutes);
   app.use('/api/user', userRoutes);
+  app.use('/api/sync', createSyncRoutes({ secret: env.SESSION_SECRET }));
 
   // Backwards-compatible route aliases so existing clients still work
   // (signup.jsx posts to /api/login and /api/signup, not /api/auth/*)
