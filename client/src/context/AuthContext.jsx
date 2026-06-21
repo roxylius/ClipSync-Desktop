@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import { authApi } from '../api/authApi';
 import clipSyncBridge from '../electron/clipSyncBridge';
 
@@ -37,6 +43,10 @@ export const AuthProvider = ({ children }) => {
     // Clear persisted user from electron-store so next launch shows login screen
     clipSyncBridge.removeUser();
   }, []);
+
+  useEffect(() => {
+    refreshSession();
+  }, [refreshSession]);
 
   return (
     <AuthContext.Provider value={{ user, loading, refreshSession, logout }}>

@@ -10,13 +10,16 @@ const socketClient = {
     if (socket && socket.connected) {
       return socket;
     }
+    if (socket) {
+      socket.disconnect();
+    }
     socket = io(SERVER_URL, {
       // withCredentials needed to send session cookie for socket auth
       withCredentials: true,
       // Prefer websocket but fall back to polling for restrictive networks
       transports: ['websocket', 'polling'],
       reconnection: true,
-      reconnectionAttempts: 10,
+      reconnectionAttempts: Infinity,
       reconnectionDelay: 1000,
     });
     return socket;

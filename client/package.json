@@ -29,9 +29,14 @@
     "eject": "react-scripts eject",
     "dev": "concurrently -k \"cross-env BROWSER=none PORT=3001 npm start\" \"wait-on http://127.0.0.1:3001/ --timeout 45000 && npm run electron\"",
     "electron": "electronmon .",
-    "electron-prepack": "mkdir -p build/src && cp -r src/shared build/src/",
-    "electron-pack": "electron-builder -c.extraMetadata.main=build/electron.js",
-    "builder": "electron-packager . clipSync --platform=win32 --arch=x64 --out=dist"
+    "prepack:electron": "npm run build && node scripts/prepare-electron-build.js",
+    "pack:electron": "electron-builder -c.extraMetadata.main=build/electron.js",
+    "pack:mac": "npm run pack:electron -- --mac --dir",
+    "pack:mac:dir": "npm run pack:mac",
+    "pack:win": "npm run pack:electron -- --win",
+    "electron-pack": "npm run pack:electron",
+    "builder": "npm run pack:win",
+    "postinstall": "patch-package"
   },
   "eslintConfig": {
     "extends": [
@@ -58,6 +63,7 @@
     "electron-builder": "^24.6.3",
     "electron-react-devtools": "^0.5.3",
     "electronmon": "^2.0.2",
+    "patch-package": "^8.0.1",
     "wait-on": "^7.0.1"
   },
   "build": {
@@ -66,9 +72,18 @@
       "build/**/*",
       "node_modules/**/*"
     ],
-    "directories": {
-      "buildResources": "assets"
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "icon": "public/icon_512.png",
+      "category": "public.app-category.productivity",
+      "identity": null
     },
+    "asarUnpack": [
+      "node_modules/clipboard-event/platform/clipboard-event-handler-mac",
+      "node_modules/clipboard-event/platform/clipboard-event-handler-win32.exe"
+    ],
     "win": {
       "icon": "build/icon_512.ico"
     }
