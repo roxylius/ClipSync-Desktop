@@ -21,6 +21,8 @@ contextBridge.exposeInMainWorld('clipSync', {
     ipcRenderer.send('remove_user', { message: 'remove user' });
   },
 
+  getDeviceInfo: () => ipcRenderer.invoke('device-info'),
+
   onConsoleLog: (callback) => {
     const handler = (_event, message) => callback(message);
     ipcRenderer.on('clipboard:console-log', handler);
