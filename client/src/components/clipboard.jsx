@@ -37,7 +37,7 @@ const ClipB = () => {
         <main className="cs-dashboard-main">
           <section className="cs-empty-panel">
             <p className="cs-label">Loading</p>
-            <h1>Preparing your sync room.</h1>
+            <h1>Preparing your clipboard.</h1>
           </section>
         </main>
       </div>
@@ -57,10 +57,16 @@ const ClipB = () => {
         : 'unknown';
   const visibleDevices = devices.map((device) => {
     const id = device.device_id || device.deviceId || device.id;
-    const isMobile = device.isMobile;
-    const label = device.deviceName || device.device_name || (isMobile ? 'Mobile/Tablet' : 'Laptop/Desktop');
+    const deviceType = String(device.deviceType || device.platform || '').toLowerCase();
+    const isMobile =
+      Boolean(device.isMobile) ||
+      deviceType.includes('android') ||
+      deviceType.includes('mobile') ||
+      deviceType.includes('tablet') ||
+      deviceType.includes('phone');
+    const label = device.deviceName || device.device_name || (isMobile ? 'Android device' : 'Desktop');
     const src = isMobile ? MobileIcon : LaptopIcon;
-    const role = device.deviceType || device.platform || (isMobile ? 'Android device' : 'Desktop device');
+    const role = isMobile ? 'Phone or tablet' : 'Computer';
 
     return { id, isMobile, label, src, role };
   });
@@ -72,11 +78,11 @@ const ClipB = () => {
       <main className="cs-dashboard-main">
         <section className="cs-dashboard-hero">
           <div>
-            <p className="cs-label">Clipboard room</p>
-            <h1>{isRunning ? 'Sync is running.' : 'Start the sync service.'}</h1>
+            <p className="cs-label">Shared clipboard</p>
+            <h1>{isRunning ? 'Clipboard sync is on.' : 'Turn on clipboard sync.'}</h1>
             <p>
-              Keep desktop, Android IME, and backend room presence aligned while
-              clipboard events move through the socket room.
+              Copy on one device and paste on another. ClipSync keeps your signed-in
+              computer and Android device ready to share text.
             </p>
           </div>
           <button type="button" className="btns cs-service-action" onClick={handleService}>
@@ -132,8 +138,8 @@ const ClipB = () => {
           <article className="cs-panel">
             <header>
               <div>
-                <p className="cs-label">Presence</p>
-                <h2>Connected Devices</h2>
+                <p className="cs-label">Your devices</p>
+                <h2>Connected devices</h2>
               </div>
               <strong>{visibleDevices.length} active</strong>
             </header>
@@ -154,7 +160,7 @@ const ClipB = () => {
               <div className="cs-empty-panel">
                 <p className="cs-label">Waiting</p>
                 <h3>No connected devices</h3>
-                <p>Start another client with the same account and it will appear here.</p>
+                <p>Sign in on another device and it will appear here.</p>
               </div>
             )}
           </article>
@@ -162,23 +168,23 @@ const ClipB = () => {
           <article className="cs-panel">
             <header>
               <div>
-                <p className="cs-label">Runtime settings</p>
-                <h2>Service controls</h2>
+                <p className="cs-label">Clipboard sharing</p>
+                <h2>Sync settings</h2>
               </div>
-              <strong>10s heartbeat</strong>
+              <strong>{isRunning ? 'On' : 'Off'}</strong>
             </header>
             <div className="cs-runtime-list">
               <div>
-                <span>Backend URL</span>
-                <strong>{process.env.REACT_APP_SERVER_URL || 'Not configured'}</strong>
+                <span>Signed in as</span>
+                <strong>{user?.name || 'This desktop'}</strong>
               </div>
               <div>
-                <span>Background path</span>
-                <strong>Socket bridge + clipboard listener</strong>
+                <span>Sharing</span>
+                <strong>{isRunning ? 'Ready to copy and paste' : 'Paused'}</strong>
               </div>
               <div>
-                <span>Desktop identity</span>
-                <strong>{user?.name || 'Signed-in desktop'}</strong>
+                <span>Devices found</span>
+                <strong>{visibleDevices.length}</strong>
               </div>
             </div>
           </article>

@@ -4,6 +4,8 @@ import { authApi } from '../api/authApi';
 import { useAuth } from '../context/AuthContext';
 import './css/signup.css';
 import LogoIcon from './assets/img/logo-icon.png';
+import LaptopIcon from './assets/img/laptop.png';
+import MobileIcon from './assets/img/smartphone.png';
 
 const Signup = ({ isLoginRoute = false }) => {
   const navigate = useNavigate();
@@ -59,16 +61,22 @@ const Signup = ({ isLoginRoute = false }) => {
           <div className="cs-auth-artifact" aria-label="How ClipSync shares clipboard text">
             <div className="cs-clipboard-map" aria-hidden="true">
               <div className="cs-clipboard-node cs-clipboard-node--desktop">
-                <span>Desktop</span>
-                <strong>Copy text here</strong>
+                <img src={LaptopIcon} alt="" />
+                <div>
+                  <span>Desktop</span>
+                  <strong>Copy text here</strong>
+                </div>
               </div>
               <div className="cs-clipboard-core">
                 <img src={LogoIcon} alt="" />
                 <span>Shared clipboard</span>
               </div>
               <div className="cs-clipboard-node cs-clipboard-node--android">
-                <span>Android</span>
-                <strong>Paste it there</strong>
+                <img src={MobileIcon} alt="" />
+                <div>
+                  <span>Android</span>
+                  <strong>Paste it there</strong>
+                </div>
               </div>
             </div>
             <div className="cs-auth-copy">

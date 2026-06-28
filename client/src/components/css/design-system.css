@@ -27,6 +27,8 @@
   --cs-color-line: #2a3341;
   --cs-color-panel: #f6f8fb;
   --cs-color-panel-soft: #dce5ef;
+  --cs-color-on-blue: #f7f8fb;
+  --cs-color-on-blue-muted: rgba(247, 248, 251, 0.78);
   --cs-color-cobalt: #7aa2ff;
   --cs-color-cobalt-deep: #9eb9ff;
   --cs-color-cyan: #20efe2;
@@ -126,6 +128,7 @@
   padding: 0 var(--cs-space-md);
   text-decoration: none;
   transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 180ms ease;
+  white-space: nowrap;
 }
 
 .btns:focus-visible,

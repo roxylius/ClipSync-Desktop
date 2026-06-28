@@ -27,6 +27,7 @@
   font-size: 1.1rem;
   gap: var(--cs-space-sm);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .cs-nav-brand img {

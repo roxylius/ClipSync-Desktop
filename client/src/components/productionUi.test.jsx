@@ -157,7 +157,10 @@ describe('production UI redesign', () => {
     expect(container.textContent).toMatch(/connected/i);
     expect(container.textContent).toMatch(/android emulator/i);
     expect(container.textContent).toMatch(/mac desktop/i);
-    expect(container.textContent).toMatch(/runtime settings/i);
+    expect(container.textContent).toMatch(/shared clipboard/i);
+    expect(container.textContent).toMatch(/copy on one device and paste on another/i);
+    expect(container.textContent).toMatch(/sync settings/i);
+    expect(container.textContent).not.toMatch(/socket|ime|backend|runtime settings|background path/i);
   });
 
   test('dashboard actions still call service, profile, and logout handlers', () => {

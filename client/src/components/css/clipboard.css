@@ -5,8 +5,12 @@
     radial-gradient(circle at 88% 8%, var(--cs-dashboard-glow), transparent 24rem),
     radial-gradient(circle at 0% 100%, rgba(255, 189, 69, 0.1), transparent 22rem),
     linear-gradient(180deg, var(--cs-color-paper), var(--cs-color-paper-tint));
+  box-sizing: border-box;
   min-height: 100dvh;
+  min-width: 0;
+  overflow-x: clip;
   padding: var(--cs-space-md);
+  width: 100%;
 }
 
 .cs-dashboard-main {

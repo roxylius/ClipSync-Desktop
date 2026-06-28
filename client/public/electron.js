@@ -59,6 +59,12 @@ const getDesktopDeviceInfo = () => ({
   appVersion: app.getVersion(),
 });
 
+const getAppIconPath = () => (
+  isDev
+    ? path.join(__dirname, '../public/icon_512.png')
+    : path.join(__dirname, '../build/icon_512.png')
+);
+
 // Production build is served via local express — Electron can't load file:// with React Router hash mode
 const createStaticServer = () => {
   const expressApp = express();
@@ -181,9 +187,17 @@ const initializeAppListeners = () => {
 };
 
 async function createWindow() {
+  const appIconPath = getAppIconPath();
+
+  if (process.platform === 'darwin' && app.dock) {
+    app.dock.setIcon(appIconPath);
+  }
+
   win = new BrowserWindow({
     width: 800,
     height: 600,
+    backgroundColor: '#090b0f',
+    icon: appIconPath,
     title: 'ClipSync',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

@@ -36,6 +36,7 @@
     "pack:win": "npm run pack:electron -- --win",
     "electron-pack": "npm run pack:electron",
     "builder": "npm run pack:win",
+    "verify:desktop-window-fill": "electron scripts/verify-desktop-window-fill.js",
     "postinstall": "patch-package"
   },
   "eslintConfig": {
@@ -76,7 +77,7 @@
       "target": [
         "dir"
       ],
-      "icon": "public/icon_512.png",
+      "icon": "public/icon.icns",
       "category": "public.app-category.productivity",
       "identity": null
     },

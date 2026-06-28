@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const packageJson = require('../../package.json');
 
 describe('desktop packaging config', () => {
@@ -8,5 +10,13 @@ describe('desktop packaging config', () => {
         'node_modules/clipboard-event/platform/clipboard-event-handler-win32.exe',
       ])
     );
+  });
+
+  it('uses a ClipSync macOS app icon instead of the default Electron icon', () => {
+    const macIcon = packageJson.build.mac.icon;
+    const macIconPath = path.resolve(__dirname, '../../', macIcon);
+
+    expect(macIcon).toBe('public/icon.icns');
+    expect(fs.existsSync(macIconPath)).toBe(true);
   });
 });
